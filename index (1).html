@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Services — Hire Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    :root {
+      --cream: #f7f3ee;
+      --ink: #1c1c1e;
+      --green: #2d6a4f;
+      --green-light: #f0f7f4;
+      --gold: #b5872a;
+      --gold-light: #fdf6e3;
+      --warm: #8b7355;
+      --gray: #6b6b6b;
+      --white: #ffffff;
+      --shadow: 0 4px 32px rgba(28,28,30,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(247,243,238,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(28,28,30,0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 900;
+      color: var(--ink); text-decoration: none; letter-spacing: -0.3px;
+    }
+    .nav-logo span { color: var(--green); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav a { text-decoration: none; color: var(--gray); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--ink); }
+    .nav-book {
+      background: var(--green); color: white !important;
+      padding: 0.55rem 1.3rem; border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-book:hover { background: #235540 !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5rem 5rem;
+      gap: 4rem; position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; top: 0; right: 0; bottom: 0; width: 48%;
+      background: var(--green-light); z-index: 0;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--gold-light); border: 1px solid rgba(181,135,42,0.25);
+      color: var(--gold); font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 4.5vw, 4rem);
+      font-weight: 900; line-height: 1.1; color: var(--ink);
+    }
+    .hero-text h1 em { font-style: italic; color: var(--green); }
+    .hero-text p {
+      margin-top: 1.5rem; font-size: 1.05rem; line-height: 1.8;
+      color: var(--gray); font-weight: 400; max-width: 460px;
+    }
+    .hero-actions { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green); color: white; padding: 0.95rem 2rem;
+      border-radius: 4px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-primary:hover { background: #235540; transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid rgba(28,28,30,0.2);
+      padding: 0.95rem 2rem; border-radius: 4px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .hero-image-side {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .trust-card {
+      background: white; border-radius: 10px; padding: 1.2rem 1.5rem;
+      box-shadow: var(--shadow); display: flex; align-items: center; gap: 1rem;
+    }
+    .trust-icon { font-size: 1.6rem; }
+    .trust-label { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .trust-sub { font-size: 0.8rem; color: var(--gray); margin-top: 0.1rem; }
+
+    /* SERVICES */
+    .services { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-eyebrow {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--green); margin-bottom: 0.8rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 900; color: var(--ink);
+    }
+    .section-header p { margin-top: 0.8rem; color: var(--gray); font-size: 1rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: white; border-radius: 10px; padding: 2rem;
+      box-shadow: 0 2px 16px rgba(28,28,30,0.06);
+      border: 1px solid rgba(28,28,30,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--green); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.87rem; color: var(--gray); line-height: 1.65; }
+    .service-rate {
+      margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(28,28,30,0.07);
+      font-size: 0.85rem; font-weight: 600; color: var(--green);
+    }
+
+    /* FORM */
+    .form-section {
+      background: var(--ink); color: white;
+      padding: 6rem 3rem; position: relative; overflow: hidden;
+    }
+    .form-section::before {
+      content: ''; position: absolute; bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(45,106,79,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .form-inner { max-width: 720px; margin: 0 auto; position: relative; }
+    .form-eyebrow {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .form-inner h2 {
+      font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900;
+      line-height: 1.1; margin-bottom: 0.8rem;
+    }
+    .form-inner > p { color: rgba(255,255,255,0.55); font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.7; }
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field label { font-size: 0.75rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    .field input, .field select, .field textarea {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      color: white; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      padding: 0.9rem 1.1rem; border-radius: 6px; outline: none; width: 100%;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,0.22); }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold); background: rgba(255,255,255,0.10);
+    }
+    .field select option { background: #1c1c1e; }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .submit-btn {
+      background: var(--green); color: white; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+      padding: 1.05rem 2.5rem; border-radius: 6px;
+      transition: background 0.2s, transform 0.15s; align-self: flex-start;
+    }
+    .submit-btn:hover:not(:disabled) { background: #235540; transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status-msg { padding: 1rem 1.2rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; display: none; }
+    .status-msg.success { background: rgba(45,106,79,0.2); border: 1px solid rgba(45,106,79,0.35); color: #52b788; }
+    .status-msg.error { background: rgba(180,60,60,0.15); border: 1px solid rgba(180,60,60,0.3); color: #e07070; }
+    .status-msg.show { display: block; }
+
+    /* ADMIN */
+    .admin-section { padding: 5rem 3rem; max-width: 1200px; margin: 0 auto; }
+    .admin-section h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; margin-bottom: 0.4rem; }
+    .admin-section > p { color: var(--gray); margin-bottom: 2rem; }
+    .admin-login-box {
+      background: white; border-radius: 10px; padding: 2rem; max-width: 360px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 1rem;
+      border: 1px solid rgba(28,28,30,0.06);
+    }
+    .admin-login-box input {
+      padding: 0.85rem 1rem; border: 1px solid #ddd; border-radius: 6px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; width: 100%;
+      transition: border-color 0.2s;
+    }
+    .admin-login-box input:focus { border-color: var(--green); }
+    .admin-login-box button {
+      background: var(--ink); color: white; border: none; cursor: pointer; padding: 0.9rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+      border-radius: 6px; transition: background 0.2s;
+    }
+    .admin-login-box button:hover { background: var(--green); }
+    #loginError { color: #c0392b; font-size: 0.85rem; display: none; }
+    #jobsPanel { display: none; }
+    .summary-cards { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .sum-card { background: white; border-radius: 10px; padding: 1.2rem 1.8rem; box-shadow: var(--shadow); flex: 1; min-width: 130px; border: 1px solid rgba(28,28,30,0.05); }
+    .sum-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; }
+    .sum-num.all { color: var(--ink); } .sum-num.pending { color: var(--gold); }
+    .sum-num.accepted { color: var(--green); } .sum-num.declined { color: #c0392b; }
+    .sum-label { font-size: 0.78rem; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 0.2rem; }
+    .jobs-table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; background: white; font-size: 0.88rem; }
+    th { background: var(--ink); color: white; text-align: left; padding: 0.95rem 1.1rem; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; }
+    td { padding: 0.95rem 1.1rem; border-bottom: 1px solid #f0ede8; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafaf8; }
+    .badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.76rem; font-weight: 600; }
+    .badge-pending { background: #fdf6e3; color: #b5872a; }
+    .badge-accepted { background: #f0f7f4; color: #2d6a4f; }
+    .badge-declined { background: #fdf0f0; color: #c0392b; }
+    .action-btn {
+      border: none; cursor: pointer; border-radius: 4px; padding: 0.38rem 0.9rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
+      transition: opacity 0.2s, transform 0.1s; margin-right: 0.4rem;
+    }
+    .accept-btn { background: var(--green); color: white; }
+    .decline-btn { background: #c0392b; color: white; }
+    .action-btn:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+    .action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .empty-state { text-align: center; padding: 3rem; color: var(--gray); }
+
+    /* SETUP BANNER */
+    .setup-banner { background: var(--gold-light); border-bottom: 2px solid rgba(181,135,42,0.3); padding: 0.75rem 2rem; text-align: center; font-size: 0.85rem; color: #7a5c1e; font-weight: 500; }
+    .setup-banner a { color: var(--green); font-weight: 600; }
+
+    footer { background: var(--ink); color: rgba(255,255,255,0.35); text-align: center; padding: 2rem; font-size: 0.83rem; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+      .hero::after { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .services, .admin-section { padding: 4rem 1.5rem; }
+      .form-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="setup-banner" id="setupBanner">
+  ⚙️ <strong>Setup required:</strong> Add your <a href="https://www.emailjs.com/" target="_blank">EmailJS</a> credentials in the script to enable email notifications.
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">Home<span>Works</span></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#hire">Request a Job</a></li>
+    <li><a href="#hire" class="nav-book">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">✦ Available in Your Neighborhood</div>
+    <h1>Dependable Home<br/><em>Services</em>, Done Right</h1>
+    <p>From yard work to household tasks, I provide reliable, affordable services so you can focus on what matters most. No job too small.</p>
+    <div class="hero-actions">
+      <a href="#hire" class="btn-primary">Request a Service →</a>
+      <a href="#services" class="btn-secondary">View Services</a>
+    </div>
+  </div>
+  <div class="hero-image-side">
+    <div class="trust-card">
+      <div class="trust-icon">📍</div>
+      <div>
+        <div class="trust-label">Local & Accessible</div>
+        <div class="trust-sub">Available right in your neighborhood</div>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">💰</div>
+      <div>
+        <div class="trust-label">Fair, Transparent Rates</div>
+        <div class="trust-sub">No hidden fees — you know what you pay</div>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">⚡</div>
+      <div>
+        <div class="trust-label">Prompt & Dependable</div>
+        <div class="trust-sub">On time, every time</div>
+      </div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">🤝</div>
+      <div>
+        <div class="trust-label">Quality Guaranteed</div>
+        <div class="trust-sub">I take pride in every job I take on</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">What I Offer</div>
+    <h2>Services Available</h2>
+    <p>A range of home and outdoor services to keep your property looking its best.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <h3>Lawn Mowing</h3>
+      <p>Regular mowing, edging, and cleanup to keep your lawn neat and well-maintained throughout the season.</p>
+      <div class="service-rate">Starting at $10</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🐶</div>
+      <h3>Dog Walking</h3>
+      <p>Reliable walks for your dog when your schedule gets busy. Attentive and careful with every pet.</p>
+      <div class="service-rate">Starting at $5</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🍂</div>
+      <h3>Leaf & Yard Cleanup</h3>
+      <p>Raking, bagging, and clearing fallen leaves and debris to restore your yard's appearance.</p>
+      <div class="service-rate">Starting at $8</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧺</div>
+      <h3>Laundry Assistance</h3>
+      <p>Folding and organizing clean laundry, sorted and put away exactly where you want it.</p>
+      <div class="service-rate">Starting at $5</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h3>Floor Cleaning</h3>
+      <p>Sweeping, vacuuming, and mopping hard floors and carpets to keep your home clean and tidy.</p>
+      <div class="service-rate">Starting at $8</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚗</div>
+      <h3>Car Washing</h3>
+      <p>Hand wash and rinse of your vehicle's exterior, leaving it clean and presentable.</p>
+      <div class="service-rate">Starting at $10</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌱</div>
+      <h3>Garden Weeding</h3>
+      <p>Clearing weeds from beds and borders so your plants and flowers have room to grow.</p>
+      <div class="service-rate">Starting at $8</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <h3>Hauling & Carrying</h3>
+      <p>Moving boxes, carrying groceries, or helping with general physical tasks around the home.</p>
+      <div class="service-rate">Starting at $5</div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUEST FORM -->
+<section class="form-section" id="hire">
+  <div class="form-inner">
+    <div class="form-eyebrow">Submit a Request</div>
+    <h2>Let's Get to Work</h2>
+    <p>Fill out the form below with your details and what you need done. I'll review your request and follow up with you directly.</p>
+    <form id="jobForm">
+      <div class="form-row">
+        <div class="field">
+          <label>Full Name *</label>
+          <input type="text" id="clientName" placeholder="Jane Smith" required />
+        </div>
+        <div class="field">
+          <label>Email Address *</label>
+          <input type="email" id="clientEmail" placeholder="jane@example.com" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Phone Number *</label>
+          <input type="tel" id="clientPhone" placeholder="(555) 000-0000" required />
+        </div>
+        <div class="field">
+          <label>Service Type</label>
+          <select id="jobType">
+            <option value="">— Select a service —</option>
+            <option>Lawn Mowing</option>
+            <option>Dog Walking</option>
+            <option>Leaf & Yard Cleanup</option>
+            <option>Laundry Assistance</option>
+            <option>Floor Cleaning</option>
+            <option>Car Washing</option>
+            <option>Garden Weeding</option>
+            <option>Hauling & Carrying</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Job Title *</label>
+        <input type="text" id="jobTitle" placeholder='e.g. "Mow and edge the backyard — Saturday morning"' required />
+      </div>
+      <div class="field">
+        <label>Job Description *</label>
+        <textarea id="jobDesc" placeholder="Please describe what you need, preferred dates and times, the location, and any other relevant details." required></textarea>
+      </div>
+      <div class="status-msg" id="formStatus"></div>
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Request →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="admin-section" id="admin">
+  <h2>Admin Dashboard</h2>
+  <p>Log in to review and manage incoming service requests.</p>
+  <div id="adminGate">
+    <div class="admin-login-box">
+      <input type="password" id="adminPw" placeholder="Enter admin password" />
+      <button onclick="adminLogin()">Log In</button>
+      <span id="loginError">Incorrect password. Please try again.</span>
+    </div>
+  </div>
+  <div id="jobsPanel">
+    <div class="summary-cards" id="summaryCards"></div>
+    <div class="jobs-table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Job Details</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="jobsTbody">
+          <tr><td colspan="8" class="empty-state">No requests have been submitted yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 HomeWorks. All rights reserved.</p>
+</footer>
+
+<script>
+  // ============================================================
+  // EMAILJS CONFIGURATION
+  // 1. Sign up free at https://www.emailjs.com
+  // 2. Connect your email service (Gmail, Outlook, etc.)
+  // 3. Create two email templates using these variables:
+  //    {{to_name}}, {{to_email}}, {{job_title}}, {{job_type}},
+  //    {{job_description}}, {{client_phone}}, {{status}}
+  // 4. Replace the placeholder values below:
+  // ============================================================
+  const EMAILJS_PUBLIC_KEY      = 'YOUR_PUBLIC_KEY';
+  const EMAILJS_SERVICE_ID      = 'YOUR_SERVICE_ID';
+  const EMAILJS_TEMPLATE_CLIENT = 'YOUR_CLIENT_TEMPLATE_ID';
+  const EMAILJS_TEMPLATE_ADMIN  = 'YOUR_ADMIN_TEMPLATE_ID';
+  const ADMIN_EMAIL             = 'your@email.com';
+  const ADMIN_PASSWORD          = '409044SJ';
+  // ============================================================
+
+  const CONFIGURED = EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY';
+  if (CONFIGURED) {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    document.getElementById('setupBanner').style.display = 'none';
+  }
+
+  const getJobs = () => JSON.parse(localStorage.getItem('hw_jobs') || '[]');
+  const saveJobs = j => localStorage.setItem('hw_jobs', JSON.stringify(j));
+
+  document.getElementById('jobForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('formStatus');
+    btn.disabled = true; btn.textContent = 'Submitting…';
+    statusEl.className = 'status-msg'; statusEl.style.display = 'none';
+
+    const job = {
+      id: Date.now(),
+      date: new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }),
+      name: document.getElementById('clientName').value.trim(),
+      email: document.getElementById('clientEmail').value.trim(),
+      phone: document.getElementById('clientPhone').value.trim(),
+      type: document.getElementById('jobType').value || 'Other',
+      title: document.getElementById('jobTitle').value.trim(),
+      description: document.getElementById('jobDesc').value.trim(),
+      status: 'pending'
+    };
+
+    const jobs = getJobs(); jobs.unshift(job); saveJobs(jobs);
+
+    if (CONFIGURED) {
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ADMIN, {
+          to_email: ADMIN_EMAIL, client_name: job.name, client_email: job.email,
+          client_phone: job.phone, job_title: job.title, job_type: job.type, job_description: job.description
+        });
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CLIENT, {
+          to_email: job.email, to_name: job.name, job_title: job.title,
+          job_type: job.type, job_description: job.description,
+          status: 'received and is currently under review. I will follow up with you shortly.'
+        });
+        showStatus(statusEl, 'success', '✓ Your request has been submitted. Check your email for a confirmation.');
+      } catch(err) {
+        showStatus(statusEl, 'error', 'Your request was saved, but the confirmation email failed to send. Please check your EmailJS configuration.');
+      }
+    } else {
+      showStatus(statusEl, 'success', '✓ Request saved. (Configure EmailJS to enable email notifications.)');
+    }
+
+    document.getElementById('jobForm').reset();
+    btn.disabled = false; btn.textContent = 'Submit Request →';
+    if (document.getElementById('jobsPanel').style.display !== 'none') renderJobs();
+  });
+
+  function showStatus(el, type, msg) {
+    el.className = 'status-msg ' + type + ' show'; el.textContent = msg; el.style.display = 'block';
+  }
+
+  function adminLogin() {
+    if (document.getElementById('adminPw').value === ADMIN_PASSWORD) {
+      document.getElementById('adminGate').style.display = 'none';
+      document.getElementById('jobsPanel').style.display = 'block';
+      renderJobs();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+  document.getElementById('adminPw').addEventListener('keydown', e => { if (e.key === 'Enter') adminLogin(); });
+
+  function renderJobs() {
+    const jobs = getJobs();
+    const p = jobs.filter(j=>j.status==='pending').length;
+    const a = jobs.filter(j=>j.status==='accepted').length;
+    const d = jobs.filter(j=>j.status==='declined').length;
+    document.getElementById('summaryCards').innerHTML = `
+      <div class="sum-card"><div class="sum-num all">${jobs.length}</div><div class="sum-label">Total Requests</div></div>
+      <div class="sum-card"><div class="sum-num pending">${p}</div><div class="sum-label">Pending</div></div>
+      <div class="sum-card"><div class="sum-num accepted">${a}</div><div class="sum-label">Accepted</div></div>
+      <div class="sum-card"><div class="sum-num declined">${d}</div><div class="sum-label">Declined</div></div>
+    `;
+    const tbody = document.getElementById('jobsTbody');
+    if (!jobs.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No requests have been submitted yet.</td></tr>'; return; }
+    tbody.innerHTML = jobs.map(j => `
+      <tr>
+        <td style="white-space:nowrap;color:var(--gray)">${j.date}</td>
+        <td><strong>${esc(j.name)}</strong></td>
+        <td>${esc(j.email)}</td>
+        <td>${esc(j.phone)}</td>
+        <td>${esc(j.type)}</td>
+        <td><strong>${esc(j.title)}</strong><br/><span style="color:var(--gray);font-size:0.82rem">${esc(j.description.slice(0,90))}${j.description.length>90?'…':''}</span></td>
+        <td><span class="badge badge-${j.status}">${j.status.charAt(0).toUpperCase()+j.status.slice(1)}</span></td>
+        <td style="white-space:nowrap">
+          ${j.status==='pending'?`
+            <button class="action-btn accept-btn" onclick="updateJob(${j.id},'accepted')">Accept</button>
+            <button class="action-btn decline-btn" onclick="updateJob(${j.id},'declined')">Decline</button>
+          `:'—'}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function updateJob(id, newStatus) {
+    const jobs = getJobs();
+    const job = jobs.find(j => j.id === id);
+    if (!job) return;
+    job.status = newStatus; saveJobs(jobs); renderJobs();
+    if (newStatus === 'accepted' && CONFIGURED) {
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CLIENT, {
+          to_email: job.email, to_name: job.name, job_title: job.title,
+          job_type: job.type, job_description: job.description,
+          status: 'accepted. I look forward to working with you and will be in touch shortly to confirm the details.'
+        });
+        alert(`Confirmation email sent to ${job.email}.`);
+      } catch(err) { alert('Status updated, but the email failed to send: ' + (err.text || err)); }
+    } else if (newStatus === 'accepted') {
+      alert(`Job accepted. Configure EmailJS to automatically notify ${job.name}.`);
+    }
+  }
+
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
